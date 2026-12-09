@@ -8,7 +8,7 @@ const rateLimit = require('express-rate-limit');
 const jwt = require('jsonwebtoken');
 const { Server } = require('socket.io');
 
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
 const connectDB = require('./config/db');
 const logger = require('./utils/logger');
@@ -138,6 +138,14 @@ async function start() {
   await connectDB();
 
   const port = process.env.PORT || 5000;
+
+  server.once('error', (error) => {
+    logger.error('Failed to start server', {
+      code: error.code,
+      message: error.message,
+    });
+    process.exitCode = 1;
+  });
 
   server.listen(port, () => {
     console.log(`PulseWorks API listening on port ${port}`);

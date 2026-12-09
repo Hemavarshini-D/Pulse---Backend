@@ -45,7 +45,10 @@ router.post('/register', async (req, res, next) => {
 
 router.post('/login', async (req, res, next) => {
   try {
-    const data = z.object({ email: z.string().email(), password: z.string().min(1) }).parse(req.body);
+    const data = z.object({
+      email: z.string().trim().toLowerCase().email(),
+      password: z.string().min(1),
+    }).parse(req.body);
     const user = await User.findOne({ email: data.email }).select('+password');
     if (!user || !user.active || !(await bcrypt.compare(data.password, user.password))) {
       return res.status(401).json({ message: 'Invalid email or password' });
@@ -60,7 +63,11 @@ router.post('/login', async (req, res, next) => {
 });
 
 router.post('/logout', authenticate, (req, res) => {
-  res.clearCookie('token');
+  res.clearCookie('token', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+  });
   logger.info('User logged out', { user: req.user._id, endpoint: '/api/auth/logout' });
   res.json({ message: 'Logged out' });
 });

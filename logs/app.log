@@ -8,3 +8,4 @@
 {"endpoint":"/api/auth/login","level":"info","message":"User logged in","timestamp":"2026-12-07T03:23:33.179Z","user":"6b157b623904fd1f6b78d6f1"}
 {"endpoint":"/api/users/6b157b623904fd1f6b78d6f1","level":"info","message":"Admin updated user","target":"6b157b623904fd1f6b78d6f1","timestamp":"2026-12-08T03:42:55.895Z","user":"6b157b623904fd1f6b78d6f1"}
 {"endpoint":"/api/tasks","level":"info","message":"Task created","task":"6b177d01817d330bee8ed8f6","timestamp":"2026-12-08T03:44:01.321Z","user":"6b157b623904fd1f6b78d6f1"}
+{"code":"EADDRINUSE","level":"error","message":"Failed to start server listen EADDRINUSE: address already in use :::5001","timestamp":"2026-12-09T10:03:36.554Z"}
